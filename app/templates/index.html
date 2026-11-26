@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <h1>Connecting Skills to Opportunities in Kakuma.</h1>
+    <p class="lead">Find jobs, internships, fellowships and volunteer work in Kakuma, Kalobeyei,
+      Lodwar and across Kenya, including remote work. Create one profile and apply in a few steps.</p>
+
+    <form class="search-bar" action="/jobs" method="get">
+      <input type="text" name="q" placeholder="Job title or keyword, e.g. teacher" aria-label="Job title or keyword">
+      <select name="location" aria-label="Location">
+        <option value="">All locations</option>
+        {% for l in locations %}<option>{{ l }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-green" type="submit">Search</button>
+    </form>
+
+    <div class="cta-row">
+      <a class="btn btn-green btn-lg" href="/jobs">Find Jobs</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.register') }}">Post a Job</a>
+    </div>
+  </div>
+</section>
+
+<section class="container stats">
+  <div class="stat"><strong>{{ stats.seekers }}</strong><span>Job seekers</span></div>
+  <div class="stat"><strong>{{ stats.employers }}</strong><span>Verified employers</span></div>
+  <div class="stat"><strong>{{ stats.jobs }}</strong><span>Open opportunities</span></div>
+</section>
+
+<section class="container section">
+  <h2>Latest opportunities</h2>
+  {% if jobs %}
+    <div class="grid">
+      {% for job in jobs %}
+      <article class="card">
+        <h3>{{ job.title }}</h3>
+        <p class="muted">
+          {{ job.employer.org_name }}
+          {% if job.employer.is_verified %}<span class="badge badge-ok">&#10003; Verified</span>
+          {% else %}<span class="badge badge-warn">Unverified</span>{% endif %}
+        </p>
+        <p>{{ job.location }} &middot; {{ job.employment_type }}</p>
+        <p class="muted">{{ job.category }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">No vacancies have been posted yet. Employers: be the first to
+      <a href="{{ url_for('auth.register') }}">post an opportunity</a>.</div>
+  {% endif %}
+</section>
+
+<section class="container section">
+  <h2>Featured organisations</h2>
+  {% if orgs %}
+    <div class="grid">
+      {% for org in orgs %}
+      <article class="card">
+        <h3>{{ org.org_name }} <span class="badge badge-ok">&#10003; Verified</span></h3>
+        <p class="muted">{{ org.sector or "" }}{% if org.location %} &middot; {{ org.location }}{% endif %}</p>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">Verified organisations will be shown here once our team has confirmed them.</div>
+  {% endif %}
+</section>
+
+<section class="container section">
+  <h2>Browse by category</h2>
+  <div class="chips">
+    {% for c in categories %}<a class="chip" href="/jobs?category={{ c|urlencode }}">{{ c }}</a>{% endfor %}
+  </div>
+</section>
+
+{% endblock %}

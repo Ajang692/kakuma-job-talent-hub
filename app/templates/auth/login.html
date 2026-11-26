@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log in | Kakuma Jobs{% endblock %}
+{% block content %}
+<div class="container narrow">
+  <div class="card form-card">
+    <h1>Log in</h1>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="field">{{ form.email.label }} {{ form.email(autocomplete="email") }}
+        {% for e in form.email.errors %}<div class="error">{{ e }}</div>{% endfor %}</div>
+      <div class="field">{{ form.password.label }} {{ form.password(autocomplete="current-password") }}
+        {% for e in form.password.errors %}<div class="error">{{ e }}</div>{% endfor %}</div>
+      {{ form.submit(class="btn btn-green btn-block") }}
+    </form>
+    <p>New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

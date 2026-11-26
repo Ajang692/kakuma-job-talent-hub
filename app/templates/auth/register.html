@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Register | Kakuma Jobs{% endblock %}
+{% block content %}
+<div class="container narrow">
+  <div class="card form-card">
+    <h1>Create your account</h1>
+    <p class="muted">Free for everyone. Refugees and host community members are welcome equally.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+
+      {% macro field(f) %}
+        <div class="field">
+          {{ f.label }}
+          {{ f(**kwargs) }}
+          {% for e in f.errors %}<div class="error">{{ e }}</div>{% endfor %}
+        </div>
+      {% endmacro %}
+
+      {{ field(form.role) }}
+      {{ field(form.full_name, autocomplete="name") }}
+      <div id="orgField">{{ field(form.org_name) }}</div>
+      {{ field(form.email, autocomplete="email") }}
+      {{ field(form.password, autocomplete="new-password") }}
+      {{ field(form.confirm, autocomplete="new-password") }}
+      {{ form.submit(class="btn btn-green btn-block") }}
+    </form>
+    <p>Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

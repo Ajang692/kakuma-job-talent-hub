@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container section">
+  <h1>{{ title }}</h1>
+  <div class="card">
+    <p>Hello, <strong>{{ current_user.full_name }}</strong>. You are logged in as <em>{{ current_user.role }}</em>.</p>
+    {% if current_user.role == 'employer' %}
+      <p>Organisation: <strong>{{ current_user.employer_profile.org_name }}</strong>
+      {% if current_user.employer_profile.is_verified %}
+        <span class="badge badge-ok">&#10003; Verified</span>
+      {% else %}
+        <span class="badge badge-warn">Awaiting verification</span>
+      {% endif %}</p>
+    {% endif %}
+    <p class="muted">{{ text }}</p>
+  </div>
+</div>
+{% endblock %}
